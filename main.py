@@ -18,6 +18,15 @@ GATE_MIN = 1
 GATE_MAX = 140
 TARGET_MODE = 0o644
 
+# Fail fast at import: a line outside the 1-140 gate must never reach
+# the disk. Previously the length was only checked after entry.txt had
+# already been written, so a bad LINE left a bad file behind.
+if not GATE_MIN <= len(LINE) <= GATE_MAX:
+    raise ValueError(
+        f"entry line is {len(LINE)} characters, "
+        f"outside the {GATE_MIN}-{GATE_MAX} character gate"
+    )
+
 
 def pick_output_dir() -> Path:
     """Return the platform output directory.
